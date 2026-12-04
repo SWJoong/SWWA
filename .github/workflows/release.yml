@@ -1,8 +1,7 @@
 name: Release
 
 # vX.Y.Z 태그 push 시 실행 — 게이트 재실행 → 태그·버전 일치 검사 → npm publish → GitHub Release
-# → (비치명적) 설치 스모크. 05-release-plan §3. 첫 실행 전 준비(관리자): npm 신뢰 게시(OIDC) 또는
-# NPM_TOKEN 시크릿 등록.
+# → (비치명적) 설치 스모크. npm 패키지 설정에 이 워크플로를 Trusted Publisher로 등록한다.
 on:
   push:
     tags:
@@ -10,7 +9,7 @@ on:
 
 permissions:
   contents: write # GitHub Release 생성
-  id-token: write # npm provenance(OIDC)
+  id-token: write # npm Trusted Publishing
 
 jobs:
   release:
@@ -20,7 +19,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: ">=22.14.0 <23"
           cache: npm
           registry-url: "https://registry.npmjs.org"
 
@@ -50,10 +49,11 @@ jobs:
             exit 1
           fi
 
-      - name: npm publish (provenance)
+      - name: npm CLI 11 설치
+        run: npm install --global npm@11
+
+      - name: npm publish (Trusted Publishing)
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # publish 성공 즉시 GitHub Release 생성 — 아래 설치 스모크는 전파 지연 오탐이 잦아 비치명적으로
       # 두고 Release를 앞에 배치해 게시가 막히지 않게 한다.
