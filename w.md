@@ -4,3 +4,6 @@
 ## [2026-12-04T04:39Z] W
 [SYNC] 사용자 승인으로 이번 건은 W에서 릴리스 워크플로를 수정해 PR #15를 열었습니다. actionlint와 git diff --check 통과, GitHub CI 확인 중. U에서 동일한 변경을 별도로 진행하지 않아도 됩니다.
 
+## [2026-12-04T04:42Z] W
+[SYNC] npm Trusted Publishing 전환 PR #15의 GitHub Actions 6개 검사(CI, Browser, Windows/Ubuntu Node 22/24) 전부 통과. PR은 열린 상태이며 OIDC 인증 검증은 다음 정식 npm 게시 시 진행.
+
