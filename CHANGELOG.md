@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
+### Changed
+- GitHub Actions의 npm 배포 인증을 Trusted Publishing(OIDC)으로 전환했습니다.
+
 ## [0.1.0] - 2026-09-05
 
 첫 릴리스. KWCAG 2.2 웹 접근성 검사·리뷰·인증 준비를 돕는 Claude Code 플러그인(스킬 3종) +
@@ -24,5 +29,6 @@ MCP 서버(`swwa-mcp`).
 - 품질인증 기준 수치(전문가 95%·사용자 100%·평균 90)와 일부 법령 조항은 인증기관 공지로 재확인이 필요한 잠정치입니다(`needsVerification`).
 - 대용량·조밀 페이지 정적 검사 성능·warm worker pool 재사용은 백로그입니다(`docs/plan/03-backend-plan.md` §5.1).
 
-[Unreleased]: https://github.com/SWJoong/SWWA/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/SWJoong/SWWA/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/SWJoong/SWWA/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/SWJoong/SWWA/releases/tag/v0.1.0
