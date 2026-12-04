@@ -7,3 +7,6 @@
 ## [2026-12-04T04:42Z] W
 [SYNC] npm Trusted Publishing 전환 PR #15의 GitHub Actions 6개 검사(CI, Browser, Windows/Ubuntu Node 22/24) 전부 통과. PR은 열린 상태이며 OIDC 인증 검증은 다음 정식 npm 게시 시 진행.
 
+## [2026-12-04T06:23Z] W
+[SYNC] 사용자 요청으로 PR #15·#16 병합, v0.1.1 태그 및 GitHub Release 생성. OIDC 게시(run 47280308287) 성공, npm latest 0.1.1 및 SLSA provenance 확인. Actions 설치 스모크는 초기 공개 조회 실패를 경고했으나 별도 npm 설치 후 MCP initialize와 도구 7개 확인. serverInfo.version은 하드코딩된 0.1.0으로 남아 있음.
+
